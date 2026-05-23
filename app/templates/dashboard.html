@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero compact-hero">
+  <div class="container result-heading">
+    <div>
+      <span class="eyebrow"><i class="bi bi-speedometer2"></i> Clinic overview</span>
+      <h1>Clinical Dashboard</h1>
+      <p>Monitor scan volume, AI-assisted output distribution, review workload, and recent cases.</p>
+    </div>
+    <div class="result-actions-top">
+      <a href="/cases/export.csv" class="btn btn-outline-light"><i class="bi bi-filetype-csv"></i> Export CSV</a>
+      <a href="/upload" class="btn btn-light"><i class="bi bi-plus-circle"></i> New Analysis</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad soft-section">
+  <div class="container">
+    <div class="stats-grid clinical-stats-grid">
+      <div class="stat-card"><span>Total scans</span><strong>{{ total }}</strong><small>All saved analyses</small><i class="bi bi-images"></i></div>
+      <div class="stat-card danger"><span>Possible tumor cases</span><strong>{{ tumor_count }}</strong><small>AI-assisted flags</small><i class="bi bi-exclamation-triangle"></i></div>
+      <div class="stat-card success"><span>No tumor cases</span><strong>{{ no_tumor_count }}</strong><small>Lower suspicion outputs</small><i class="bi bi-check-circle"></i></div>
+      <div class="stat-card warning"><span>High suspicion</span><strong>{{ high_suspicion_count }}</strong><small>Prioritize review</small><i class="bi bi-activity"></i></div>
+      <div class="stat-card"><span>Pending review</span><strong>{{ pending_review_count }}</strong><small>Awaiting doctor action</small><i class="bi bi-hourglass-split"></i></div>
+      <div class="stat-card success"><span>Reviewed cases</span><strong>{{ reviewed_count }}</strong><small>Doctor review saved</small><i class="bi bi-clipboard2-check"></i></div>
+      <div class="stat-card"><span>Average confidence</span><strong>{{ "%.1f"|format(average_confidence * 100) }}%</strong><small>Across case history</small><i class="bi bi-percent"></i></div>
+    </div>
+
+    <div class="dashboard-grid clinical-dashboard-grid">
+      <div class="chart-card">
+        <div class="chart-title"><h2>Tumor vs No Tumor</h2><span>AI-assisted case mix</span></div>
+        <canvas id="tumorPieChart" height="260"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title"><h2>Risk Level Distribution</h2><span>Suspicion categories</span></div>
+        <canvas id="riskLevelChart" height="260"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title"><h2>Review Status Distribution</h2><span>Clinical workflow state</span></div>
+        <canvas id="reviewStatusChart" height="260"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title"><h2>Cases Over Time</h2><span>Scan volume</span></div>
+        <canvas id="casesLineChart" height="260"></canvas>
+      </div>
+    </div>
+
+    <div class="table-card mt-4">
+      <div class="table-card-header">
+        <div>
+          <h2>Recent Cases</h2>
+          <p>Newest saved analyses with doctor review status.</p>
+        </div>
+        <a href="/history" class="btn btn-sm btn-outline-primary">View all</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table align-middle medical-table">
+          <thead>
+            <tr>
+              <th>Case</th>
+              <th>Patient</th>
+              <th>AI Result</th>
+              <th>Confidence</th>
+              <th>Risk</th>
+              <th>Review</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for case in recent_cases %}
+              <tr>
+                <td><a href="/cases/{{ case.id }}">#{{ case.id }}</a></td>
+                <td>{{ case.patient_name or case.patient_id or "Not provided" }}</td>
+                <td><span class="prediction-pill {{ 'danger' if 'Possible Tumor' in case.prediction_label else 'success' }}">{{ case.prediction_label }}</span></td>
+                <td>{{ "%.1f"|format(case.confidence_score * 100) }}%</td>
+                <td>{{ case.risk_level }}</td>
+                <td>
+                  <span class="status-badge compact {{ (case.doctor_review_status or 'Pending Review')|lower|replace(' ', '-') }}">
+                    {{ case.doctor_review_status or "Pending Review" }}
+                  </span>
+                </td>
+                <td>{{ case.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+              </tr>
+            {% else %}
+              <tr><td colspan="7">No cases analyzed yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script id="dashboard-data" type="application/json">{{ chart_data|safe }}</script>
+{% endblock %}

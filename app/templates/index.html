@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section landing-hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i class="bi bi-shield-check"></i> AI-assisted clinical decision support</span>
+      <h1>Brain MRI review, accelerated with explainable AI support</h1>
+      <p class="hero-lead">
+        NeuroScan AI helps radiologists, neurologists, clinics, diagnostic centers, and hospital teams run preliminary MRI review with confidence scoring, Grad-CAM visual explanations, organized cases, and medical-style PDF reports.
+      </p>
+      <div class="hero-actions">
+        <a href="/upload" class="btn btn-primary btn-lg"><i class="bi bi-cloud-arrow-up"></i> Start AI-Assisted MRI Analysis</a>
+        <a href="/dashboard" class="btn btn-outline-light btn-lg"><i class="bi bi-speedometer2"></i> View Clinical Dashboard</a>
+      </div>
+      <div class="hero-note">
+        Built for AI-assisted decision support, preliminary scan review, workflow acceleration, visual explanation support, and organized reporting. It does not replace radiologists or physicians.
+      </div>
+      <div class="audience-row">
+        <span>Radiologists</span>
+        <span>Neurologists</span>
+        <span>Diagnostic centers</span>
+        <span>Clinics</span>
+        <span>Hospital administrators</span>
+        <span>Medical AI investors</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-label="NeuroScan AI scan preview">
+      <div class="scan-panel">
+        <div class="panel-top">
+          <span>NEUROSCAN MRI REVIEW</span>
+          <span class="live-dot"></span>
+        </div>
+        <div class="mri-stage">
+          <div class="brain-scan">
+            <span class="scan-line"></span>
+            <span class="focus-zone"></span>
+          </div>
+          <div class="confidence-widget">
+            <span>Confidence</span>
+            <strong>92.4%</strong>
+            <small>AI-assisted signal</small>
+          </div>
+        </div>
+        <div class="panel-metrics">
+          <div><span>Explainability</span><strong>Grad-CAM</strong></div>
+          <div><span>Case record</span><strong>Saved</strong></div>
+          <div><span>Report</span><strong>PDF</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad soft-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow dark"><i class="bi bi-diagram-3"></i> Clinical Workflow</span>
+      <h2>Designed around how MRI cases move through a clinical team</h2>
+      <p>From upload to report export, NeuroScan AI keeps the scan, AI-assisted output, explanation, and physician review context in one clean workflow.</p>
+    </div>
+    <div class="workflow-grid clinical-workflow-grid">
+      <div><span>1</span><strong>Upload MRI scan</strong><small>Validated JPG, JPEG, or PNG image intake with optional patient metadata.</small></div>
+      <div><span>2</span><strong>Run AI-assisted review</strong><small>Preliminary tumor-pattern screening with confidence scoring.</small></div>
+      <div><span>3</span><strong>Inspect heatmap</strong><small>Grad-CAM overlay shows where the model focused during review.</small></div>
+      <div><span>4</span><strong>Save case record</strong><small>Store structured case history for later clinical review.</small></div>
+      <div><span>5</span><strong>Export PDF report</strong><small>Generate a medical-style summary for handoff and documentation.</small></div>
+      <div><span>6</span><strong>Review clinically</strong><small>Qualified radiologist or physician makes the final clinical interpretation.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow dark"><i class="bi bi-heart-pulse"></i> Key Benefits for Doctors</span>
+      <h2>High-signal tools for busy MRI review environments</h2>
+      <p>NeuroScan AI is built to help clinicians move faster while preserving responsible review and clear uncertainty language.</p>
+    </div>
+    <div class="benefit-grid">
+      <div class="benefit-card"><i class="bi bi-lightning-charge"></i><h3>Preliminary review acceleration</h3><p>Surface AI-assisted scan findings quickly so teams can prioritize follow-up review.</p></div>
+      <div class="benefit-card"><i class="bi bi-percent"></i><h3>Confidence scoring</h3><p>Each prediction includes a confidence score and suspicion level to support triage conversations.</p></div>
+      <div class="benefit-card"><i class="bi bi-bullseye"></i><h3>Visual explanation support</h3><p>Grad-CAM overlays help physicians inspect model attention instead of reading a black-box result.</p></div>
+      <div class="benefit-card"><i class="bi bi-folder2-open"></i><h3>Organized case records</h3><p>Patient metadata, images, heatmaps, results, and notes are saved as searchable case records.</p></div>
+      <div class="benefit-card"><i class="bi bi-filetype-pdf"></i><h3>Professional reports</h3><p>Export clean medical-style PDF reports for documentation, discussion, and specialist handoff.</p></div>
+      <div class="benefit-card"><i class="bi bi-bar-chart-line"></i><h3>Clinic-level visibility</h3><p>Dashboard analytics summarize scan volume, result mix, confidence distribution, and recent cases.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad explainability-section">
+  <div class="container split-section">
+    <div class="workflow-copy">
+      <span class="eyebrow"><i class="bi bi-bullseye"></i> AI Explainability with Grad-CAM</span>
+      <h2>Show the model focus, not just the output</h2>
+      <p class="section-text light-text">
+        NeuroScan AI generates an attention heatmap overlay when possible, helping clinicians see which MRI regions contributed to the AI-assisted review. The heatmap supports visual inspection and discussion, but it is not a standalone diagnosis.
+      </p>
+      <div class="clinical-callout dark-callout">
+        <i class="bi bi-eye"></i>
+        <span>Use heatmaps as visual explanation support alongside clinical expertise, patient history, radiology protocols, and specialist review.</span>
+      </div>
+    </div>
+    <div class="explainability-panel">
+      <div class="heatmap-card">
+        <div class="heatmap-preview">
+          <span class="heatmap-core"></span>
+          <span class="heatmap-ring"></span>
+          <span class="heatmap-scan-line"></span>
+        </div>
+        <div class="heatmap-copy">
+          <strong>Grad-CAM overlay</strong>
+          <span>Highlights model attention areas for physician review.</span>
+        </div>
+      </div>
+      <div class="explainability-list">
+        <div><i class="bi bi-check2-circle"></i> Supports transparent AI review conversations</div>
+        <div><i class="bi bi-check2-circle"></i> Helps compare AI focus with clinical expectations</div>
+        <div><i class="bi bi-check2-circle"></i> Gracefully handles scans where heatmaps cannot be generated</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad soft-section">
+  <div class="container case-report-section">
+    <div class="section-heading">
+      <span class="eyebrow dark"><i class="bi bi-file-earmark-medical"></i> Case Management and PDF Reports</span>
+      <h2>Turn every analysis into a structured case record</h2>
+      <p>NeuroScan AI organizes the operational layer around clinical documentation: who the scan belongs to, what the AI-assisted review returned, what the heatmap showed, and what should be reviewed next.</p>
+    </div>
+    <div class="report-showcase">
+      <div class="report-sheet">
+        <div class="report-header-mini"><strong>NeuroScan AI</strong><span>AI-Assisted MRI Analysis Report</span></div>
+        <div class="report-line"></div>
+        <div class="report-row"><span>Patient</span><strong>Case metadata</strong></div>
+        <div class="report-row"><span>AI result</span><strong>Possible pattern review</strong></div>
+        <div class="report-row"><span>Confidence</span><strong>Percentage score</strong></div>
+        <div class="report-image-row"><div></div><div></div></div>
+        <div class="report-disclaimer-mini">Physician review required. Clinical decision support only.</div>
+      </div>
+      <div class="report-benefits">
+        <div><i class="bi bi-search"></i><strong>Searchable history</strong><span>Find cases by patient name or ID.</span></div>
+        <div><i class="bi bi-card-checklist"></i><strong>Structured details</strong><span>Patient data, notes, images, heatmaps, and AI output in one record.</span></div>
+        <div><i class="bi bi-download"></i><strong>Downloadable PDF</strong><span>Clean report packet for clinical discussion and handoff.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow dark"><i class="bi bi-stars"></i> Why NeuroScan AI is different</span>
+      <h2>A portfolio-ready medical AI product, not a raw model demo</h2>
+      <p>The platform combines model inference with the surrounding workflow doctors, clinics, hospitals, and stakeholders expect to see.</p>
+    </div>
+    <div class="difference-grid">
+      <div><i class="bi bi-person-badge"></i><h3>Clinician-centered language</h3><p>Results are framed as AI-assisted analysis, preliminary review support, and physician-led decision support.</p></div>
+      <div><i class="bi bi-window-sidebar"></i><h3>Complete workflow surface</h3><p>Upload, prediction, heatmap, case history, dashboard analytics, and reporting work together.</p></div>
+      <div><i class="bi bi-building-check"></i><h3>Commercial demo quality</h3><p>Designed for conversations with diagnostic centers, clinics, administrators, and medical AI investors.</p></div>
+      <div><i class="bi bi-shield-lock"></i><h3>Safety-first foundation</h3><p>Includes validation, controlled storage folders, conservative claims, and visible review disclaimers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad safety-section">
+  <div class="container safety-grid">
+    <div>
+      <span class="eyebrow"><i class="bi bi-shield-exclamation"></i> Medical Disclaimer and Safety</span>
+      <h2>Built to support clinical expertise, not replace it</h2>
+      <p>
+        NeuroScan AI is intended for educational, research, and clinical decision support workflows. It can assist preliminary scan review, surface confidence scores, and provide visual explanation support, but every result must be reviewed by a qualified radiologist or physician.
+      </p>
+    </div>
+    <div class="safety-card">
+      <h3>Responsible use principles</h3>
+      <ul>
+        <li>Does not confirm cancer or provide a guaranteed diagnosis.</li>
+        <li>Does not replace radiologist or physician interpretation.</li>
+        <li>Uses careful language such as possible tumor pattern and AI-assisted analysis.</li>
+        <li>Production use requires privacy, security, compliance, and clinical validation review.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta-section">
+  <div class="container final-cta-card">
+    <div>
+      <span class="eyebrow"><i class="bi bi-activity"></i> Ready for clinical workflow demos</span>
+      <h2>Start AI-Assisted MRI Analysis</h2>
+      <p>Upload a brain MRI scan, review the AI-assisted result, inspect the heatmap, save the case, and export a PDF report for physician-led review.</p>
+    </div>
+    <a href="/upload" class="btn btn-primary btn-lg"><i class="bi bi-cloud-arrow-up"></i> Start AI-Assisted MRI Analysis</a>
+  </div>
+</section>
+{% endblock %}

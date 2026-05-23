@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero compact-hero">
+  <div class="container result-heading">
+    <div>
+      <span class="eyebrow"><i class="bi bi-clipboard2-pulse"></i> Case #{{ case.id }}</span>
+      <h1>AI-Assisted Analysis Result</h1>
+      <p>Please review this result with a qualified radiologist or physician.</p>
+    </div>
+    <div class="result-actions-top">
+      <a href="{{ report_url }}" class="btn btn-light"><i class="bi bi-filetype-pdf"></i> Download PDF Report</a>
+      <a href="{{ report_preview_url }}" class="btn btn-outline-light"><i class="bi bi-eye"></i> Preview Report</a>
+      <a href="/upload" class="btn btn-outline-light"><i class="bi bi-plus-circle"></i> Analyze Another Scan</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad soft-section">
+  <div class="container">
+    <div class="result-status-strip">
+      <div><i class="bi bi-shield-check"></i><p><strong>Clinical decision support</strong><span>Requires physician review</span></p></div>
+      <div><i class="bi bi-calendar2-check"></i><p><strong>{{ case.created_at.strftime("%Y-%m-%d %H:%M") }}</strong><span>Analysis timestamp</span></p></div>
+      <div><i class="bi bi-file-earmark-medical"></i><p><strong>{{ case.doctor_review_status or "Pending Review" }}</strong><span>Doctor review status</span></p></div>
+    </div>
+  </div>
+  <div class="container result-grid">
+    <div class="image-compare scan-compare-panel">
+      <div class="scan-card">
+        <div class="scan-card-title"><i class="bi bi-image"></i> Original MRI</div>
+        <img src="{{ case.original_image_path }}" alt="Original MRI scan">
+      </div>
+      <div class="scan-card">
+        <div class="scan-card-title"><i class="bi bi-bullseye"></i> AI Attention Heatmap</div>
+        {% if case.heatmap_image_path %}
+          <img src="{{ case.heatmap_image_path }}" alt="Grad-CAM heatmap overlay">
+        {% else %}
+          <div class="empty-heatmap">Heatmap explanation could not be generated for this scan.</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <aside class="result-summary">
+      <div class="prediction-card {{ 'danger' if 'Possible Tumor' in case.prediction_label else 'success' }}">
+        <span class="label">AI prediction</span>
+        <h2>{{ case.prediction_label }}</h2>
+        <span class="risk-badge">{{ case.risk_level }}</span>
+      </div>
+      <div class="metric-block">
+        <div class="d-flex justify-content-between">
+          <span>Confidence score</span>
+          <strong>{{ "%.1f"|format(case.confidence_score * 100) }}%</strong>
+        </div>
+        <div class="progress confidence-progress" role="progressbar" aria-label="Confidence score">
+          <div class="progress-bar" style="width: {{ case.confidence_score * 100 }}%"></div>
+        </div>
+      </div>
+      <div class="case-mini-table">
+        <div><span>Patient ID</span><strong>{{ case.patient_id or "Not provided" }}</strong></div>
+        <div><span>Patient</span><strong>{{ case.patient_name or "Not provided" }}</strong></div>
+        <div><span>Age</span><strong>{{ case.age or "Not provided" }}</strong></div>
+        <div><span>Gender</span><strong>{{ case.gender or "Not provided" }}</strong></div>
+        <div><span>Doctor</span><strong>{{ case.doctor_name or "Not provided" }}</strong></div>
+        <div><span>Scan type</span><strong>{{ case.scan_type or "Not provided" }}</strong></div>
+        <div><span>Date</span><strong>{{ case.created_at.strftime("%Y-%m-%d %H:%M") }}</strong></div>
+      </div>
+      <div class="next-step">
+        <i class="bi bi-info-circle"></i>
+        <span>Recommended next step: review this AI-assisted result with a qualified radiologist/physician.</span>
+      </div>
+      <div class="report-mini">
+        <i class="bi bi-file-earmark-text"></i>
+        <div>
+          <strong>Medical report ready</strong>
+          <span>Includes patient metadata, scan image, heatmap, prediction, confidence, and disclaimer.</span>
+        </div>
+      </div>
+      <div class="action-stack">
+        <a href="{{ report_url }}" class="btn btn-primary"><i class="bi bi-download"></i> Download PDF Report</a>
+        <a href="{{ report_preview_url }}" class="btn btn-outline-primary"><i class="bi bi-eye"></i> Preview Report</a>
+        <a href="/history" class="btn btn-outline-secondary"><i class="bi bi-clock-history"></i> View Case History</a>
+        <a href="/dashboard" class="btn btn-outline-secondary"><i class="bi bi-speedometer2"></i> Open Dashboard</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

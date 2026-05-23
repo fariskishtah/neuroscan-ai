@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-multipart
+jinja2
+tensorflow
+numpy
+pillow
+opencv-python-headless
+matplotlib
+scikit-learn
+sqlalchemy
+reportlab
+aiofiles
+kaggle
+seaborn

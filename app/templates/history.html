@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero compact-hero">
+  <div class="container result-heading">
+    <div>
+      <span class="eyebrow"><i class="bi bi-clock-history"></i> Case archive</span>
+      <h1>Case History</h1>
+      <p>Search, filter, review, export, and manage previous AI-assisted MRI analyses.</p>
+    </div>
+    <div class="result-actions-top">
+      <a class="btn btn-outline-light" href="/cases/export.csv"><i class="bi bi-filetype-csv"></i> Export CSV</a>
+      <a class="btn btn-light" href="/upload"><i class="bi bi-plus-circle"></i> New Analysis</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad soft-section">
+  <div class="container">
+    <div class="table-card">
+      <div class="table-card-header with-filters">
+        <div>
+          <h2>Saved analyses</h2>
+          <p>Filter by AI-assisted result, suspicion level, or doctor review status.</p>
+        </div>
+        <form class="history-filters expanded-filters" method="get" action="/history">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input class="form-control" name="search" placeholder="Search patient name or ID" value="{{ search }}">
+          </div>
+          <select class="form-select" name="prediction" aria-label="Filter by AI result">
+            <option value="all" {% if prediction == "all" %}selected{% endif %}>All AI results</option>
+            <option value="tumor" {% if prediction == "tumor" %}selected{% endif %}>Possible tumor pattern</option>
+            <option value="no_tumor" {% if prediction == "no_tumor" %}selected{% endif %}>No tumor pattern</option>
+          </select>
+          <select class="form-select" name="risk_level" aria-label="Filter by risk level">
+            <option value="all" {% if risk_level == "all" %}selected{% endif %}>All suspicion levels</option>
+            {% for level in risk_levels %}
+              <option value="{{ level }}" {% if risk_level == level %}selected{% endif %}>{{ level }}</option>
+            {% endfor %}
+          </select>
+          <select class="form-select" name="review_status" aria-label="Filter by review status">
+            <option value="all" {% if review_status == "all" %}selected{% endif %}>All review statuses</option>
+            {% for status in review_statuses %}
+              <option value="{{ status }}" {% if review_status == status %}selected{% endif %}>{{ status }}</option>
+            {% endfor %}
+          </select>
+          <button class="btn btn-primary" type="submit"><i class="bi bi-funnel"></i> Filter</button>
+          <a class="btn btn-outline-secondary" href="/history"><i class="bi bi-arrow-counterclockwise"></i> Reset</a>
+        </form>
+      </div>
+      <div class="table-responsive">
+        <table class="table align-middle medical-table">
+          <thead>
+            <tr>
+              <th>Case ID</th>
+              <th>Patient ID</th>
+              <th>Patient Name</th>
+              <th>AI Result</th>
+              <th>Confidence</th>
+              <th>Risk Level</th>
+              <th>Review</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for case in cases %}
+              <tr>
+                <td><a href="/cases/{{ case.id }}">#{{ case.id }}</a></td>
+                <td>{{ case.patient_id or "-" }}</td>
+                <td>{{ case.patient_name or "-" }}</td>
+                <td><span class="prediction-pill {{ 'danger' if 'Possible Tumor' in case.prediction_label else 'success' }}">{{ case.prediction_label }}</span></td>
+                <td>{{ "%.1f"|format(case.confidence_score * 100) }}%</td>
+                <td><span class="risk-text">{{ case.risk_level }}</span></td>
+                <td>
+                  <span class="status-badge compact {{ (case.doctor_review_status or 'Pending Review')|lower|replace(' ', '-') }}">
+                    {{ case.doctor_review_status or "Pending Review" }}
+                  </span>
+                </td>
+                <td>{{ case.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+                <td>
+                  <div class="table-actions">
+                    <a class="btn btn-sm btn-outline-primary" href="/cases/{{ case.id }}" title="View details"><i class="bi bi-eye"></i></a>
+                    <a class="btn btn-sm btn-outline-secondary" href="/report/{{ case.id }}/preview" title="Preview report"><i class="bi bi-file-earmark-text"></i></a>
+                    <a class="btn btn-sm btn-outline-secondary" href="/report/{{ case.id }}" title="Download PDF"><i class="bi bi-filetype-pdf"></i></a>
+                    <form method="post" action="/cases/{{ case.id }}/delete" data-confirm-delete>
+                      <button class="btn btn-sm btn-outline-danger" type="submit" title="Delete case"><i class="bi bi-trash"></i></button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="9">
+                  <div class="empty-state">
+                    <i class="bi bi-folder2-open"></i>
+                    <strong>No cases found</strong>
+                    <span>Analyze an MRI scan to create the first case record.</span>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

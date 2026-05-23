@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero compact-hero">
+  <div class="container">
+    <span class="eyebrow"><i class="bi bi-info-circle"></i> NeuroScan AI</span>
+    <h1>{{ page_title or "About NeuroScan AI" }}</h1>
+    <p>AI-assisted brain MRI analysis for clinical decision support, education, and research workflows.</p>
+  </div>
+</section>
+
+<section class="section-pad soft-section">
+  <div class="container narrow-container">
+    {% if error %}
+      <div class="alert alert-danger medical-alert"><i class="bi bi-exclamation-triangle"></i> {{ error }}</div>
+    {% endif %}
+    <div class="content-panel">
+      <h2>Responsible Medical AI Positioning</h2>
+      <p>
+        NeuroScan AI helps clinicians review MRI images with deep learning predictions, confidence scores, and Grad-CAM visual explanations.
+        It is not a final diagnostic authority and must not be used as a replacement for radiologist or physician judgment.
+      </p>
+      <h2>Privacy and Deployment Notes</h2>
+      <p>
+        This local demo validates file type, sanitizes filenames, limits upload size, stores files in controlled folders, and avoids exposing raw local paths.
+        Production use with real patient data requires formal HIPAA, GDPR, institutional security, audit logging, access control, encryption, and medical device regulatory review.
+      </p>
+      <h2>Approved Result Language</h2>
+      <p>
+        The product uses clinical decision support language such as "AI-assisted analysis," "Possible Tumor Pattern Detected,"
+        "No Tumor Pattern Detected," and "must be reviewed by a qualified radiologist or physician."
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

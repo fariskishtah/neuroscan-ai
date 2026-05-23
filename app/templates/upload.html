@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero compact-hero">
+  <div class="container page-hero-grid">
+    <div>
+      <span class="eyebrow"><i class="bi bi-cloud-arrow-up"></i> MRI analysis intake</span>
+      <h1>Analyze MRI Scan</h1>
+      <p>Upload a brain MRI image and optional case metadata for AI-assisted review.</p>
+    </div>
+    <div class="hero-mini-panel">
+      <div><i class="bi bi-file-earmark-image"></i><span>JPG, JPEG, PNG</span></div>
+      <div><i class="bi bi-shield-check"></i><span>10 MB max file size</span></div>
+      <div><i class="bi bi-person-check"></i><span>Physician review required</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad soft-section">
+  <div class="container">
+    {% if error %}
+      <div class="alert alert-danger medical-alert"><i class="bi bi-exclamation-triangle"></i> {{ error }}</div>
+    {% endif %}
+    {% if not model_exists %}
+      <div class="alert alert-warning medical-alert"><i class="bi bi-info-circle"></i> {{ model_missing_message }}</div>
+    {% endif %}
+
+    <form class="upload-layout" method="post" action="/analyze" enctype="multipart/form-data" data-upload-form>
+      <div class="upload-card">
+        <div class="card-kicker">Step 1</div>
+        <h2 class="card-title-sm">Upload scan image</h2>
+        <label class="dropzone" for="file" data-dropzone>
+          <input id="file" name="file" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden data-file-input>
+          <span class="drop-icon"><i class="bi bi-cloud-arrow-up"></i></span>
+          <strong>Drag and drop MRI image</strong>
+          <small>or click to upload JPG, JPEG, PNG up to 10 MB</small>
+        </label>
+        <div class="preview-shell d-none" data-preview-shell>
+          <img src="" alt="MRI preview" data-image-preview>
+          <button class="btn btn-sm btn-outline-secondary" type="button" data-clear-file><i class="bi bi-x-lg"></i> Clear</button>
+        </div>
+        <div class="upload-error" data-upload-error></div>
+        <div class="upload-assurance">
+          <div><i class="bi bi-check2"></i> Validates image type</div>
+          <div><i class="bi bi-check2"></i> Stores in controlled folders</div>
+          <div><i class="bi bi-check2"></i> Avoids raw local path exposure</div>
+        </div>
+      </div>
+
+      <div class="case-form-card">
+        <div class="card-kicker">Step 2</div>
+        <div class="form-section-title">
+          <i class="bi bi-person-vcard"></i>
+          <span>Optional case details</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="patient_id">Patient ID</label>
+            <input class="form-control" id="patient_id" name="patient_id" value="{{ form_data.patient_id if form_data else '' }}">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="patient_name">Patient name</label>
+            <input class="form-control" id="patient_name" name="patient_name" value="{{ form_data.patient_name if form_data else '' }}">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="age">Age</label>
+            <input class="form-control" id="age" name="age" inputmode="numeric" value="{{ form_data.age if form_data else '' }}">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="gender">Gender</label>
+            <select class="form-select" id="gender" name="gender">
+              {% set selected_gender = form_data.gender if form_data else '' %}
+              <option value="">Not provided</option>
+              <option value="Female" {% if selected_gender == "Female" %}selected{% endif %}>Female</option>
+              <option value="Male" {% if selected_gender == "Male" %}selected{% endif %}>Male</option>
+              <option value="Other" {% if selected_gender == "Other" %}selected{% endif %}>Other</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="doctor_name">Referring doctor</label>
+            <input class="form-control" id="doctor_name" name="doctor_name" value="{{ form_data.doctor_name if form_data else '' }}">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="scan_type">Scan type</label>
+            {% set selected_scan_type = form_data.scan_type if form_data else '' %}
+            <select class="form-select" id="scan_type" name="scan_type">
+              <option value="">Not provided</option>
+              <option value="Brain MRI - axial" {% if selected_scan_type == "Brain MRI - axial" %}selected{% endif %}>Brain MRI - axial</option>
+              <option value="Brain MRI - coronal" {% if selected_scan_type == "Brain MRI - coronal" %}selected{% endif %}>Brain MRI - coronal</option>
+              <option value="Brain MRI - sagittal" {% if selected_scan_type == "Brain MRI - sagittal" %}selected{% endif %}>Brain MRI - sagittal</option>
+              <option value="Brain MRI - unknown plane" {% if selected_scan_type == "Brain MRI - unknown plane" %}selected{% endif %}>Brain MRI - unknown plane</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="symptoms">Symptoms</label>
+            <textarea class="form-control" id="symptoms" name="symptoms" rows="3" placeholder="Optional presenting symptoms">{{ form_data.symptoms if form_data else '' }}</textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="clinical_history">Clinical history</label>
+            <textarea class="form-control" id="clinical_history" name="clinical_history" rows="3" placeholder="Optional relevant clinical history">{{ form_data.clinical_history if form_data else '' }}</textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="notes">Notes</label>
+            <textarea class="form-control" id="notes" name="notes" rows="4">{{ form_data.notes if form_data else '' }}</textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" type="submit" data-submit-btn><i class="bi bi-cpu"></i> Analyze Scan</button>
+          <a href="/history" class="btn btn-outline-secondary btn-lg"><i class="bi bi-clock-history"></i> Case History</a>
+        </div>
+        <p class="form-disclaimer">
+          AI-assisted analysis must be reviewed by a qualified radiologist or physician.
+        </p>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

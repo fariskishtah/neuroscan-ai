@@ -1,0 +1,36 @@
+{
+  "model_path": "/Users/fariskishtah/churn_deployment/deep learning project/app/saved_model/brain_tumor_model.h5",
+  "keras_model_path": "/Users/fariskishtah/churn_deployment/deep learning project/app/saved_model/brain_tumor_model.keras",
+  "backbone": "EfficientNetB0",
+  "class_names": [
+    "no_tumor",
+    "tumor"
+  ],
+  "positive_class": "tumor",
+  "image_size": [
+    224,
+    224
+  ],
+  "dataset_counts": {
+    "train": {
+      "no_tumor": 1190,
+      "tumor": 3570
+    },
+    "val": {
+      "no_tumor": 210,
+      "tumor": 630
+    },
+    "test": {
+      "no_tumor": 400,
+      "tumor": 1200
+    }
+  },
+  "final_validation_metrics": {
+    "accuracy": 0.9750000238418579,
+    "auc": 0.9961602091789246,
+    "loss": 0.06919875741004944,
+    "precision": 0.9810426831245422,
+    "recall": 0.9857142567634583
+  },
+  "medical_note": "Recall/sensitivity should be carefully reviewed because false negatives can be clinically risky."
+}

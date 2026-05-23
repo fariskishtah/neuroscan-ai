@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero compact-hero">
+  <div class="container">
+    <span class="eyebrow"><i class="bi bi-graph-up"></i> Validation metrics</span>
+    <h1>Model Performance</h1>
+    <p>Review evaluation metrics and training artifacts for the brain MRI classifier.</p>
+  </div>
+</section>
+
+<section class="section-pad soft-section">
+  <div class="container">
+    {% if metrics.status == "not_evaluated" %}
+      <div class="alert alert-warning medical-alert"><i class="bi bi-info-circle"></i> {{ metrics.message }}</div>
+    {% endif %}
+
+    <div class="stats-grid four">
+      <div class="stat-card"><span>Accuracy</span><strong>{{ "%.3f"|format(metrics.accuracy) if metrics.accuracy is not none else "N/A" }}</strong><i class="bi bi-bullseye"></i></div>
+      <div class="stat-card"><span>Precision</span><strong>{{ "%.3f"|format(metrics.precision) if metrics.precision is not none else "N/A" }}</strong><i class="bi bi-crosshair"></i></div>
+      <div class="stat-card"><span>Recall</span><strong>{{ "%.3f"|format(metrics.recall) if metrics.recall is not none else "N/A" }}</strong><i class="bi bi-heart-pulse"></i></div>
+      <div class="stat-card"><span>F1-score</span><strong>{{ "%.3f"|format(metrics.f1_score) if metrics.f1_score is not none else "N/A" }}</strong><i class="bi bi-bezier"></i></div>
+    </div>
+
+    <div class="metric-explainer">
+      <div>
+        <h2>How to read these metrics</h2>
+        <p><strong>Accuracy</strong> measures overall correct predictions. <strong>Precision</strong> measures how often positive AI findings were correct. <strong>Recall/Sensitivity</strong> measures how many true tumor cases the model caught. <strong>F1-score</strong> balances precision and recall.</p>
+      </div>
+      <p class="critical-note">In medical AI, recall/sensitivity is critical because missing a possible tumor may be more harmful than raising a false alarm.</p>
+    </div>
+
+    <div class="artifact-grid">
+      <div class="artifact-card">
+        <h2>Confusion Matrix</h2>
+        {% if asset_flags.confusion_matrix %}
+          <img src="/static/assets/confusion_matrix.png" alt="Confusion matrix">
+        {% else %}
+          <div class="empty-artifact">Run evaluation to generate confusion_matrix.png.</div>
+        {% endif %}
+      </div>
+      <div class="artifact-card">
+        <h2>ROC Curve</h2>
+        {% if asset_flags.roc_curve %}
+          <img src="/static/assets/roc_curve.png" alt="ROC curve">
+        {% else %}
+          <div class="empty-artifact">Run evaluation to generate roc_curve.png.</div>
+        {% endif %}
+      </div>
+      <div class="artifact-card">
+        <h2>Training Accuracy</h2>
+        {% if asset_flags.training_accuracy %}
+          <img src="/static/assets/training_accuracy.png" alt="Training accuracy curve">
+        {% else %}
+          <div class="empty-artifact">Train the model to generate training_accuracy.png.</div>
+        {% endif %}
+      </div>
+      <div class="artifact-card">
+        <h2>Training Loss</h2>
+        {% if asset_flags.training_loss %}
+          <img src="/static/assets/training_loss.png" alt="Training loss curve">
+        {% else %}
+          <div class="empty-artifact">Train the model to generate training_loss.png.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

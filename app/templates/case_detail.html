@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero compact-hero">
+  <div class="container result-heading">
+    <div>
+      <span class="eyebrow"><i class="bi bi-folder2-open"></i> Case #{{ case.id }}</span>
+      <h1>Case Detail</h1>
+      <p>Full AI-assisted analysis record, review status, notes, and supporting images.</p>
+    </div>
+    <div class="result-actions-top">
+      <a href="{{ report_preview_url }}" class="btn btn-outline-light"><i class="bi bi-eye"></i> Preview Report</a>
+      <a href="{{ report_url }}" class="btn btn-light"><i class="bi bi-filetype-pdf"></i> Download Report</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad soft-section">
+  <div class="container detail-layout clinical-detail-layout">
+    <div class="detail-main">
+      <div class="image-compare">
+        <div class="scan-card">
+          <div class="scan-card-title"><i class="bi bi-image"></i> Original MRI</div>
+          <img src="{{ case.original_image_path }}" alt="Original MRI scan">
+        </div>
+        <div class="scan-card">
+          <div class="scan-card-title"><i class="bi bi-bullseye"></i> Grad-CAM Heatmap</div>
+          {% if case.heatmap_image_path %}
+            <img src="{{ case.heatmap_image_path }}" alt="Grad-CAM heatmap overlay">
+          {% else %}
+            <div class="empty-heatmap">Heatmap explanation could not be generated for this scan.</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="notes-card clinical-info-card">
+        <div class="section-heading">
+          <span class="eyebrow"><i class="bi bi-person-vcard"></i> Patient context</span>
+          <h2>Clinical Intake Details</h2>
+        </div>
+        <div class="clinical-info-grid">
+          <div><span>Patient ID</span><strong>{{ case.patient_id or "Not provided" }}</strong></div>
+          <div><span>Patient name</span><strong>{{ case.patient_name or "Not provided" }}</strong></div>
+          <div><span>Age</span><strong>{{ case.age or "Not provided" }}</strong></div>
+          <div><span>Gender</span><strong>{{ case.gender or "Not provided" }}</strong></div>
+          <div><span>Referring doctor</span><strong>{{ case.doctor_name or "Not provided" }}</strong></div>
+          <div><span>Scan type</span><strong>{{ case.scan_type or "Not provided" }}</strong></div>
+        </div>
+        <div class="clinical-note-block">
+          <span>Symptoms</span>
+          <p>{{ case.symptoms or "Not provided" }}</p>
+        </div>
+        <div class="clinical-note-block">
+          <span>Clinical history</span>
+          <p>{{ case.clinical_history or "Not provided" }}</p>
+        </div>
+        <div class="clinical-note-block">
+          <span>Notes</span>
+          <p>{{ case.notes or "No notes entered." }}</p>
+        </div>
+      </div>
+
+      <form class="notes-card review-workflow-card" method="post" action="/case/{{ case.id }}/review">
+        <div class="section-heading">
+          <span class="eyebrow"><i class="bi bi-clipboard2-check"></i> Doctor workflow</span>
+          <h2>Review Status and Follow-up</h2>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="doctor_review_status">Doctor review status</label>
+            <select class="form-select" id="doctor_review_status" name="doctor_review_status">
+              {% for status in review_statuses %}
+                <option value="{{ status }}" {% if (case.doctor_review_status or "Pending Review") == status %}selected{% endif %}>{{ status }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="follow_up_recommendation">Follow-up recommendation</label>
+            <input class="form-control" id="follow_up_recommendation" name="follow_up_recommendation" value="{{ case.follow_up_recommendation or '' }}" placeholder="Optional follow-up plan">
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="doctor_final_assessment">Doctor assessment</label>
+            <textarea class="form-control" id="doctor_final_assessment" name="doctor_final_assessment" rows="4">{{ case.doctor_final_assessment or '' }}</textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="notes">Case notes</label>
+            <textarea class="form-control" id="notes" name="notes" rows="4">{{ case.notes or '' }}</textarea>
+          </div>
+        </div>
+        <div class="form-actions compact-actions">
+          <button class="btn btn-primary" type="submit"><i class="bi bi-save"></i> Save Review</button>
+          <a href="{{ report_preview_url }}" class="btn btn-outline-primary"><i class="bi bi-eye"></i> Preview Report</a>
+          <a href="{{ report_url }}" class="btn btn-outline-secondary"><i class="bi bi-download"></i> Download PDF</a>
+        </div>
+      </form>
+    </div>
+
+    <aside class="result-summary">
+      <span class="status-badge {{ (case.doctor_review_status or 'Pending Review')|lower|replace(' ', '-') }}">
+        {{ case.doctor_review_status or "Pending Review" }}
+      </span>
+      <div class="prediction-card {{ 'danger' if 'Possible Tumor' in case.prediction_label else 'success' }}">
+        <span class="label">AI prediction</span>
+        <h2>{{ case.prediction_label }}</h2>
+        <span class="risk-badge">{{ case.risk_level }}</span>
+      </div>
+      <div class="metric-block">
+        <div class="d-flex justify-content-between">
+          <span>Confidence</span>
+          <strong>{{ "%.1f"|format(case.confidence_score * 100) }}%</strong>
+        </div>
+        <div class="progress confidence-progress">
+          <div class="progress-bar" style="width: {{ case.confidence_score * 100 }}%"></div>
+        </div>
+      </div>
+      <div class="case-mini-table">
+        <div><span>Case ID</span><strong>#{{ case.id }}</strong></div>
+        <div><span>Analysis date</span><strong>{{ case.created_at.strftime("%Y-%m-%d %H:%M") }}</strong></div>
+        <div><span>Review status</span><strong>{{ case.doctor_review_status or "Pending Review" }}</strong></div>
+        <div><span>Follow-up</span><strong>{{ case.follow_up_recommendation or "Not provided" }}</strong></div>
+      </div>
+      <div class="next-step">
+        <i class="bi bi-info-circle"></i>
+        <span>AI-assisted output should be interpreted with symptoms, full imaging study, and qualified clinical review.</span>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{
+  "status": "evaluated",
+  "accuracy": 0.95375,
+  "precision": 0.9820205479452054,
+  "recall": 0.9558333333333333,
+  "sensitivity": 0.9558333333333333,
+  "specificity": 0.9475,
+  "f1_score": 0.96875,
+  "roc_auc": 0.9890479166666667,
+  "confusion_matrix": [
+    [
+      379,
+      21
+    ],
+    [
+      53,
+      1147
+    ]
+  ],
+  "classification_report": {
+    "no_tumor": {
+      "precision": 0.8773148148148148,
+      "recall": 0.9475,
+      "f1-score": 0.9110576923076923,
+      "support": 400.0
+    },
+    "tumor": {
+      "precision": 0.9820205479452054,
+      "recall": 0.9558333333333333,
+      "f1-score": 0.96875,
+      "support": 1200.0
+    },
+    "accuracy": 0.95375,
+    "macro avg": {
+      "precision": 0.9296676813800101,
+      "recall": 0.9516666666666667,
+      "f1-score": 0.9399038461538461,
+      "support": 1600.0
+    },
+    "weighted avg": {
+      "precision": 0.9558441146626078,
+      "recall": 0.95375,
+      "f1-score": 0.954326923076923,
+      "support": 1600.0
+    }
+  },
+  "test_counts": {
+    "no_tumor": 400,
+    "tumor": 1200
+  },
+  "medical_note": "Recall/sensitivity is very important because false negatives are dangerous in medical screening."
+}

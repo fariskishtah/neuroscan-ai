@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero compact-hero">
+  <div class="container result-heading">
+    <div>
+      <span class="eyebrow"><i class="bi bi-file-earmark-medical"></i> Report preview</span>
+      <h1>NeuroScan AI Case Report</h1>
+      <p>Review the report contents before downloading the PDF.</p>
+    </div>
+    <div class="result-actions-top">
+      <a href="/cases/{{ case.id }}" class="btn btn-outline-light"><i class="bi bi-folder2-open"></i> Back to Case</a>
+      <a href="{{ report_url }}" class="btn btn-light"><i class="bi bi-download"></i> Download PDF</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad soft-section">
+  <div class="container">
+    <article class="report-preview-shell">
+      <header class="report-preview-header">
+        <div>
+          <strong>NeuroScan AI</strong>
+          <span>AI-Assisted Brain MRI Analysis Report</span>
+        </div>
+        <div>
+          <span>Report No</span>
+          <strong>NSAI-CASE-{{ case.id }}</strong>
+        </div>
+      </header>
+
+      <div class="report-preview-grid">
+        <section class="report-preview-panel">
+          <h2>Patient & Scan Information</h2>
+          <div class="clinical-info-grid">
+            <div><span>Case ID</span><strong>#{{ case.id }}</strong></div>
+            <div><span>Patient ID</span><strong>{{ case.patient_id or "Not provided" }}</strong></div>
+            <div><span>Patient name</span><strong>{{ case.patient_name or "Not provided" }}</strong></div>
+            <div><span>Age</span><strong>{{ case.age or "Not provided" }}</strong></div>
+            <div><span>Gender</span><strong>{{ case.gender or "Not provided" }}</strong></div>
+            <div><span>Referring doctor</span><strong>{{ case.doctor_name or "Not provided" }}</strong></div>
+            <div><span>Scan type</span><strong>{{ case.scan_type or "Not provided" }}</strong></div>
+            <div><span>Analysis date</span><strong>{{ case.created_at.strftime("%Y-%m-%d %H:%M") }}</strong></div>
+          </div>
+          <div class="clinical-note-block"><span>Symptoms</span><p>{{ case.symptoms or "Not provided" }}</p></div>
+          <div class="clinical-note-block"><span>Clinical history</span><p>{{ case.clinical_history or "Not provided" }}</p></div>
+          <div class="clinical-note-block"><span>Notes</span><p>{{ case.notes or "Not provided" }}</p></div>
+        </section>
+
+        <aside class="report-preview-panel summary-panel">
+          <h2>AI Analysis Summary</h2>
+          <div class="prediction-card {{ 'danger' if 'Possible Tumor' in case.prediction_label else 'success' }}">
+            <span class="label">AI result</span>
+            <h2>{{ case.prediction_label }}</h2>
+            <span class="risk-badge">{{ case.risk_level }}</span>
+          </div>
+          <div class="metric-block">
+            <div class="d-flex justify-content-between">
+              <span>Confidence score</span>
+              <strong>{{ "%.1f"|format(case.confidence_score * 100) }}%</strong>
+            </div>
+            <div class="progress confidence-progress">
+              <div class="progress-bar" style="width: {{ case.confidence_score * 100 }}%"></div>
+            </div>
+          </div>
+          <span class="status-badge {{ (case.doctor_review_status or 'Pending Review')|lower|replace(' ', '-') }}">
+            {{ case.doctor_review_status or "Pending Review" }}
+          </span>
+        </aside>
+      </div>
+
+      <section class="report-preview-panel">
+        <h2>Visual Analysis</h2>
+        <div class="image-compare report-image-preview">
+          <div class="scan-card">
+            <div class="scan-card-title"><i class="bi bi-image"></i> Original MRI</div>
+            <img src="{{ case.original_image_path }}" alt="Original MRI scan">
+          </div>
+          <div class="scan-card">
+            <div class="scan-card-title"><i class="bi bi-bullseye"></i> Grad-CAM Heatmap</div>
+            {% if case.heatmap_image_path %}
+              <img src="{{ case.heatmap_image_path }}" alt="Grad-CAM heatmap overlay">
+            {% else %}
+              <div class="empty-heatmap">Heatmap explanation could not be generated for this scan.</div>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+
+      <div class="report-preview-grid">
+        <section class="report-preview-panel">
+          <h2>Clinical Interpretation</h2>
+          <p>{{ interpretation }}</p>
+          <h2>Recommended Next Steps</h2>
+          <ul class="clinical-list">
+            {% for step in recommended_steps %}
+              <li>{{ step }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <section class="report-preview-panel">
+          <h2>Doctor Review</h2>
+          <div class="clinical-note-block"><span>Status</span><p>{{ case.doctor_review_status or "Pending Review" }}</p></div>
+          <div class="clinical-note-block"><span>Doctor assessment</span><p>{{ case.doctor_final_assessment or "Not provided" }}</p></div>
+          <div class="clinical-note-block"><span>Follow-up recommendation</span><p>{{ case.follow_up_recommendation or "Not provided" }}</p></div>
+          {% if metrics %}
+            <h2>Model Performance</h2>
+            <div class="metrics-mini-grid">
+              {% for label, value in metrics.items() %}
+                <div><span>{{ label }}</span><strong>{% if label == "ROC AUC" %}{{ "%.3f"|format(value) }}{% else %}{{ "%.1f"|format(value * 100) }}%{% endif %}</strong></div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </section>
+      </div>
+
+      <footer class="report-preview-disclaimer">
+        <i class="bi bi-shield-exclamation"></i>
+        <p>{{ disclaimer }}</p>
+      </footer>
+    </article>
+  </div>
+</section>
+{% endblock %}
