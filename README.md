@@ -420,3 +420,35 @@ NeuroScan AI provides AI-assisted analysis for educational, research, and clinic
 - Multi-class tumor classification
 - Docker deployment
 - Cloud object storage for scans and reports
+
+---
+
+## 🖼️ Full UI Screenshots Gallery
+
+Additional screenshots showing the NeuroScan AI interface, analysis pages, report workflow, dashboard, and case management screens.
+
+<p align="center">
+  <img src="docs/screenshots/screenshot-01.png" width="45%" />
+  <img src="docs/screenshots/screenshot-02.png" width="45%" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/screenshot-03.png" width="45%" />
+  <img src="docs/screenshots/screenshot-04.png" width="45%" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/screenshot-05.png" width="45%" />
+  <img src="docs/screenshots/screenshot-06.png" width="45%" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/screenshot-07.png" width="45%" />
+  <img src="docs/screenshots/screenshot-08.png" width="45%" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/screenshot-09.png" width="45%" />
+  <img src="docs/screenshots/screenshot-10.png" width="45%" />
+</p>
+
